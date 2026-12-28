@@ -1,74 +1,93 @@
 # Dataset Auditor
-Local evidence-backed dataset auditing with Streamlit, Python statistics and existing Ollama models.
 
-## Windows quick start
-1. Extract the ZIP to a folder such as `D:\Projects\DatasetAuditor`. Open the extracted DatasetAuditor folder.
-2. Install Python 3.11, 3.12 or 3.13 (64-bit) if not already present. Existing Ollama and models are reused; no new model weights are included.
-3. Double-click `setup.bat` (first time only). It creates a local .venv and installs requirements; initial installation needs Internet. Or in Command Prompt:
-   ```bat
-   py -3 -m venv .venv
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-4. Ensure Ollama is running. On Windows start Ollama from the Start menu, then in Command Prompt run:
-   ```bat
-   ollama list
-   curl.exe http://127.0.0.1:11434/api/tags
-   ```
-   If Ollama is not running, open a separate terminal and run `ollama serve`. If it says address already in use, Ollama is likely already running; check /api/tags rather than starting another server.
-5. Double-click `run.bat` or run:
-   ```bat
-   .venv\Scripts\python.exe -m streamlit run app.py
-   ```
-   Open http://127.0.0.1:8501 (or the address printed by Streamlit).
-6. Use the included demo first. Pick Rule-based (no LLM), target churn, and Run dataset audit. Inspect Findings and Execution & exports.
-7. Pick Multi-model, click Detect installed models, leave planner qwen3.5:4b and analyst qwen3.5:9b (adjust to exact names in ollama list), and run again. Leave optional code generation off initially. Later enable qwen3-coder:30b if desired.
+Dataset Auditor helps you decide whether a tabular dataset is ready for modeling. Upload a CSV or Excel workbook, select a prediction target, and optionally add a holdout file. The auditor checks for quality issues and leakage signals, shows the evidence behind each finding, and exports the results as JSON, Markdown, or CSV.
 
-No PowerShell execution-policy changes or administrator rights are required. In PowerShell use `.\.venv\Scripts\python.exe` in manual commands.
+For example, two churn datasets can look different because their target labels differ while still containing the same customer feature rows. The overlap check compares normalized feature rows across the two files, helping you investigate whether a held-out evaluation reuses training examples.
 
-## Actual behavior
-- Always runs quality and target checks. Rule mode runs all applicable optional checks. AI mode uses structured JSON planner calls to choose registered checks, then at most one follow-up planning call using gathered evidence. It cannot run arbitrary tools or code. It may skip checks, and all omissions are disclosed.
-- The analyst receives an abbreviated column profile, computed evidence and optional prediction context, not the original dataset rows. It interprets existing finding IDs and can suggest unproven contextual hypotheses about real columns, with basic computed profiles attached. Models can hallucinate even when IDs are valid; treat their prose as suggestions.
-- API traffic uses loopback only, no hosted API or proxy. Ollama must run locally. Model calls are serial and request immediate model unload to reduce memory pressure. Ollama itself may need Internet only for installation or missing model downloads.
-- Optional coder produces a review-only text script; the app does not execute or certify it.
-- The original dataset is never changed. JSON, Markdown, findings CSV and optional generated code can be downloaded. Use the included holdout example to demonstrate exact feature overlap.
-- The auditor is read-only. Does not perform automatic imputation, label correction or train a final predictive model.
+## Try the demo
 
-## Checks and caveats
-Missingness and duplicate detection cover all rows. Constant columns, identifier-like columns, mixed numeric-looking strings, class imbalance, IQR outliers, skew, identical columns and numeric correlations are heuristic checks. Redundancy correlation is limited to the first 150 numeric features; the label probe uses at most 5,000 deduplicated labeled records and 100 usable features, with capped categorical cardinality. The label probe uses five-fold stratified out-of-fold logistic regression, with preprocessing fit inside each fold; it is not a Cleanlab implementation or a guarantee that labels are incorrect. Temporal/group dependence can invalidate the random-fold assumption. It excludes known target copies and outcome-like names but cannot rule out all leakage. Regression label-noise screening is not implemented.
-Target type auto-detection is heuristic; explicitly select classification/regression if it guesses incorrectly.
-Target associations, near-equal columns and suspicious column names are signals only. Exact held-out overlaps are normalized-string feature-row hashes; no fuzzy deduplication, entity matching or temporal checks. Excel reads the first sheet. CSV assumes comma delimiter and UTF-8 or Windows-1252. Upload cap is 100 MB; large/wide datasets can still require substantial RAM. The model sees at most 80 column profiles and 45 prioritized findings, fewer in planning and code generation.
-AI mode may be slower or less complete than all-checks baseline. If a model fails, remaining applicable checks run as fallback and the report shows warnings. Qwen3-Coder 30B cannot wholly fit in 6 GB VRAM, so inference may be very slow or fail if RAM is insufficient; leave off initially.
-No claim of general dataset-auditing accuracy is made.
+Open the React dashboard, select the built-in churn dataset, choose `churn` as the target, and run **Statistical checks**. The included demo has 612 rows. To try cross-dataset overlap, use [demo_churn.csv](data/demo_churn.csv) as the main dataset and [demo_holdout_overlap.csv](data/demo_holdout_overlap.csv) as the holdout.
 
-## Reproduce evaluation
-From the project root in CMD:
-```bat
-.venv\Scripts\python.exe -m unittest discover -s tests -v
-.venv\Scripts\python.exe benchmark.py --modes rules --seeds 3
-.venv\Scripts\python.exe benchmark.py --modes rules 4b 9b multi --seeds 1
+## How the AI audit works
+
+Python computes the statistics. Optional local Ollama models decide which additional checks to run and help interpret the results.
+
+| Mode | How it works | Where it runs |
+| --- | --- | --- |
+| Statistical checks | Runs every applicable registered check and records the evidence. | Vercel or local |
+| Single local model | One model selects optional checks and interprets their findings. | Local with Ollama |
+| Multi-model audit | A planner selects checks, an analyst can request a follow-up round and interpret results, and an optional coding model drafts preprocessing code for review. | Local with Ollama |
+
+The planner chooses from a registry of Python checks. The analyst receives a bounded column profile, computed findings, and any prediction context you supply. Interpretations refer back to finding IDs. The report records check coverage, skipped checks, model failures, and timing so you can see how a conclusion was reached. Generated preprocessing code is returned as text for human review.
+
+## What the checks measure
+
+| Question | Evidence |
+| --- | --- |
+| Is the dataset internally consistent? | Missing values, duplicate records, constant columns, identifier-like features, and mixed numeric-looking strings |
+| Are features redundant or unusually distributed? | Identical columns, high numeric correlations, skew, and IQR-based outlier counts |
+| Could a feature reveal the target? | Target copies, strong associations, and outcome-like column names to investigate against the prediction timeline |
+| Could the evaluation split reuse examples? | Exact overlap between normalized feature rows in the primary and holdout files |
+| Which classification labels deserve review? | Five-fold out-of-fold logistic regression flags disagreements on eligible datasets. Preprocessing is fitted inside each fold. |
+
+A high target correlation can be legitimate. Confirm when the feature becomes available before treating it as leakage. Likewise, a label disagreement is a review candidate. Grouped or time-dependent data may need a different validation strategy.
+
+## Architecture
+
+| Component | Responsibility |
+| --- | --- |
+| [React dashboard](frontend/src/main.jsx) | Fluent UI interface for previews, audit configuration, findings, execution traces, and downloads |
+| [FastAPI adapter](frontend/integration/api.py) | Validates requests, parses uploaded files, and serves inspection and audit endpoints |
+| [Audit engine](auditor/engine.py) | Implements statistical checks and the scikit-learn classification probe |
+| [Audit workflow](auditor/workflow.py) | Coordinates check selection, model calls, fallbacks, and report assembly |
+| [Ollama client](auditor/ollama_client.py) | Calls locally installed models through the Ollama REST API |
+| [Vercel entry point](app.py) | Exposes the FastAPI application alongside the compiled React assets in `public/` |
+
+The React client calls `GET /api/health`, `POST /api/inspect`, and `POST /api/audit`. POST requests use the `X-Auditor-Client: react` header. The API returns the structured report, Markdown, and findings CSV in the audit response. In the hosted version, uploaded data is processed on the server.
+
+## Run locally on Windows
+
+Use Python 3.12 and Node.js 22. Open two PowerShell terminals at the repository root.
+
+**Terminal 1 — Python API**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe frontend\integration\api.py
 ```
-Increase seeds after the first AI trial. The benchmark creates known synthetic issues in clean, quality-defect and leakage-defect fixtures. It measures presence/absence of six injected issue categories, micro precision/recall/F1 and wall-clock time; it does not evaluate row-level label accuracy, semantic leakage, or GPU memory. AI failures/fallback runs are marked invalid and excluded from the AI summary. Results are written to benchmark_results.csv. The included baseline_results.csv records the successful rule-based benchmark from development; rerun on your PC.
-Do not present the toy benchmark as real-world accuracy. Add independent real datasets with carefully annotated issues before making stronger claims.
 
-## Project tree
-- app.py: Streamlit dashboard
-- auditor/engine.py: deterministic checks and evidence
-- auditor/workflow.py: controlled tool routing and report generation
-- auditor/ollama_client.py: local REST client
-- auditor/io.py: dataset ingestion/report export
-- auditor/demo.py: deterministic synthetic demo
-- data/: demo CSV, overlap example, baseline benchmark
-- benchmark.py: controlled injected-defect experiment
-- tests/: unit tests and Streamlit app smoke test
-- setup.bat / run.bat: Windows launchers
+**Terminal 2 — React dashboard**
 
-## Troubleshooting
-- Python not found: install Python and enable the launcher or PATH; use a new terminal.
-- Ollama connection refused: start Ollama and verify /api/tags.
-- Model not found: check exact names with ollama list and edit sidebar names.
-- Timeout/out of memory: first try rule mode, then single model qwen3.5:4b. Close other GPU-heavy apps; leave 30B off.
-- Streamlit port occupied: run `.venv\Scripts\python.exe -m streamlit run app.py --server.port 8502`.
-- A check failed or was skipped: see Execution & exports; failure is not evidence that the dataset is clean.
-- First pip install may require network and a few minutes.
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
 
-Ollama API references: https://docs.ollama.com/api/chat and https://docs.ollama.com/capabilities/structured-outputs.
+Open [the local dashboard](http://127.0.0.1:5173). Vite forwards API requests to port 8001. To enable AI modes, start Ollama, run `ollama list`, and enter the exact installed model names in the dashboard.
+
+## Evaluation
+
+The [saved rules baseline](data/baseline_results.csv) covers three seeds and three synthetic scenarios per seed. Across nine runs, the auditor detected all 18 expected category occurrences and raised zero false positives among the six scored categories. Those categories were missingness, duplicate rows, constant columns, class imbalance, holdout overlap, and target copies. This benchmark measures category detection on controlled fixtures. Real-world leakage detection and the quality of model interpretations require separate evaluation.
+
+To run the tests, including the Streamlit smoke test, and reproduce the rules benchmark:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe benchmark.py --modes rules --seeds 3
+```
+
+## Deploy to Vercel
+
+Import the GitHub repository into Vercel, select the **FastAPI** preset, and use the **repository root** as the project directory. The repository includes the compiled hosted UI in `public/`. After deployment, open `/api/health` and run the sample audit from the dashboard to verify the backend and frontend together.
+
+After editing the React source, rebuild the hosted UI from the repository root and commit the updated `public/` assets:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run build -- --mode hosted
+if ($LASTEXITCODE -eq 0) { Copy-Item .\dist\* ..\public\ -Recurse -Force }
+```
