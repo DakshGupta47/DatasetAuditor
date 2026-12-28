@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://datasetauditor.onrender.com/api/:path*"
+    }
+  ]
+}
