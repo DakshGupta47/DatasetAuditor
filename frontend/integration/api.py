@@ -1,4 +1,5 @@
 """Run from DatasetAuditor: python frontend/integration/api.py."""
+import os
 import io
 import json
 import sys
@@ -6,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 import pandas as pd
 import uvicorn
 
@@ -19,9 +21,21 @@ app = FastAPI(title="Dataset Auditor local API")
 ALLOWED_ORIGINS = {"http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"}
 LIMIT = 100 * 1024 * 1024
 
+ALLOWED_HOSTS = {"127.0.0.1:8001", "localhost:8001", "testserver"}
+hosted = os.getenv("VERCEL") == "1"
+for key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+    hostname = os.getenv(key)
+    if hostname:
+        ALLOWED_HOSTS.add(hostname)
+        ALLOWED_ORIGINS.add(f"https://{hostname}")
+
+@app.get("/healthz")
+def readiness():
+    return {"online": True}
+
 @app.middleware("http")
 async def local_requests(request: Request, call_next):
-    if request.headers.get("host") not in {"127.0.0.1:8001", "localhost:8001", "testserver"}:
+    if request.url.path != "/healthz" and request.headers.get("host") not in ALLOWED_HOSTS:
         return JSONResponse({"detail": "Invalid local host."}, status_code=403)
     if request.headers.get("origin") and request.headers["origin"] not in ALLOWED_ORIGINS:
         return JSONResponse({"detail": "Invalid origin."}, status_code=403)
@@ -51,6 +65,8 @@ def inspect(df, name):
 
 @app.get("/api/health")
 def health():
+    if hosted:
+        return {"online": True, "ollama": False, "models": []}
     try:
         return {"online": True, "ollama": True, "models": models()}
     except Exception as exc:
@@ -70,6 +86,8 @@ def run_audit(file: UploadFile | None = File(None), holdout: UploadFile | None =
               mode: str = Form("rules"), planner: str = Form("qwen3.5:4b"),
               analyst: str = Form("qwen3.5:9b"), coder: str = Form(""), context: str = Form("")):
     try:
+        if hosted and mode != "rules":
+            raise ValueError("Hosted audits support statistical checks. Run locally for Ollama modes.")
         if mode not in ("rules", "single", "multi") or task not in ("auto", "classification", "regression"):
             raise ValueError("Invalid audit mode or target type.")
         df = load(file, sample)
@@ -86,6 +104,10 @@ def run_audit(file: UploadFile | None = File(None), holdout: UploadFile | None =
                 "csv": pd.DataFrame(result["findings"]).to_csv(index=False)}
     except Exception as exc:
         raise HTTPException(400, str(exc)) from exc
+
+assets = Path(__file__).resolve().parents[1] / "dist"
+if assets.is_dir():
+    app.mount("/", StaticFiles(directory=assets, html=True), name="ui")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8001)
