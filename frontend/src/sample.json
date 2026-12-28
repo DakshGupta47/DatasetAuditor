@@ -1,0 +1,652 @@
+{
+  "dataset": {
+    "name": "demo_churn.csv",
+    "rows": 612,
+    "columns": [
+      "customer_id",
+      "usage_score",
+      "monthly_charge",
+      "age",
+      "region",
+      "churn",
+      "outcome_copy",
+      "constant_flag",
+      "annual_charge"
+    ],
+    "missing_cells": 154,
+    "preview": [
+      {
+        "customer_id": "C00000",
+        "usage_score": 0.3047170798,
+        "monthly_charge": 10000.0,
+        "age": null,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 120000.0
+      },
+      {
+        "customer_id": "C00001",
+        "usage_score": -1.0399841062,
+        "monthly_charge": 63.0695333517,
+        "age": 30.0,
+        "region": "West",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 756.8344002208
+      },
+      {
+        "customer_id": "C00002",
+        "usage_score": 0.7504511958,
+        "monthly_charge": 85.2933666033,
+        "age": 24.0,
+        "region": "East",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 1023.5203992395
+      },
+      {
+        "customer_id": "C00003",
+        "usage_score": 0.9405647164,
+        "monthly_charge": 62.4689495628,
+        "age": 44.0,
+        "region": "East",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 749.6273947531
+      },
+      {
+        "customer_id": "C00004",
+        "usage_score": -1.9510351887,
+        "monthly_charge": 62.3606166028,
+        "age": null,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 748.3273992333
+      },
+      {
+        "customer_id": "C00005",
+        "usage_score": -1.3021795069,
+        "monthly_charge": 76.4935793297,
+        "age": null,
+        "region": "West",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 917.9229519559
+      },
+      {
+        "customer_id": "C00006",
+        "usage_score": 0.1278404032,
+        "monthly_charge": 79.155117788,
+        "age": null,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 949.8614134565
+      },
+      {
+        "customer_id": "C00007",
+        "usage_score": -0.3162425923,
+        "monthly_charge": 75.3771923672,
+        "age": 26.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 904.5263084068
+      },
+      {
+        "customer_id": "C00008",
+        "usage_score": -0.0168011575,
+        "monthly_charge": 49.7728321914,
+        "age": 58.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 597.2739862966
+      },
+      {
+        "customer_id": "C00009",
+        "usage_score": -0.8530439276,
+        "monthly_charge": 76.4564132791,
+        "age": 71.0,
+        "region": "West",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 917.4769593497
+      },
+      {
+        "customer_id": "C00010",
+        "usage_score": 0.8793979749,
+        "monthly_charge": 57.5883033799,
+        "age": 29.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 691.0596405589
+      },
+      {
+        "customer_id": "C00011",
+        "usage_score": 0.7777919354,
+        "monthly_charge": 72.8233133391,
+        "age": null,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 873.8797600687
+      },
+      {
+        "customer_id": "C00012",
+        "usage_score": 0.0660306976,
+        "monthly_charge": 52.9151867752,
+        "age": null,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 634.9822413025
+      },
+      {
+        "customer_id": "C00013",
+        "usage_score": 1.127241207,
+        "monthly_charge": 75.3558657705,
+        "age": 40.0,
+        "region": "South",
+        "churn": 1,
+        "outcome_copy": 1,
+        "constant_flag": 1,
+        "annual_charge": 904.2703892462
+      },
+      {
+        "customer_id": "C00014",
+        "usage_score": 0.4675093423,
+        "monthly_charge": 60.3208131483,
+        "age": null,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 723.8497577797
+      },
+      {
+        "customer_id": "C00015",
+        "usage_score": -0.8592924629,
+        "monthly_charge": 54.6083841969,
+        "age": 21.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 655.3006103625
+      },
+      {
+        "customer_id": "C00016",
+        "usage_score": 0.3687507841,
+        "monthly_charge": 78.5658416378,
+        "age": 50.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 942.7900996535
+      },
+      {
+        "customer_id": "C00017",
+        "usage_score": -0.9588826008,
+        "monthly_charge": 72.8997342601,
+        "age": 40.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 874.7968111215
+      },
+      {
+        "customer_id": "C00018",
+        "usage_score": 0.8784503013,
+        "monthly_charge": 62.6322783833,
+        "age": 39.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 751.5873405994
+      },
+      {
+        "customer_id": "C00019",
+        "usage_score": -0.049925911,
+        "monthly_charge": 87.4141461883,
+        "age": 34.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 1048.969754259
+      },
+      {
+        "customer_id": "C00020",
+        "usage_score": -0.1848623635,
+        "monthly_charge": 64.7121709412,
+        "age": null,
+        "region": "East",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 776.546051294
+      },
+      {
+        "customer_id": "C00021",
+        "usage_score": -0.6809295444,
+        "monthly_charge": 70.3852920877,
+        "age": 55.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 844.6235050518
+      },
+      {
+        "customer_id": "C00022",
+        "usage_score": 1.2225413387,
+        "monthly_charge": 73.2269613721,
+        "age": 43.0,
+        "region": "West",
+        "churn": 1,
+        "outcome_copy": 1,
+        "constant_flag": 1,
+        "annual_charge": 878.7235364657
+      },
+      {
+        "customer_id": "C00023",
+        "usage_score": -0.1545294821,
+        "monthly_charge": 62.5640087905,
+        "age": 30.0,
+        "region": "West",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 750.7681054855
+      },
+      {
+        "customer_id": "C00024",
+        "usage_score": -0.4283278222,
+        "monthly_charge": 75.6536355208,
+        "age": 67.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 907.8436262496
+      },
+      {
+        "customer_id": "C00025",
+        "usage_score": -0.3521335505,
+        "monthly_charge": 63.598571834,
+        "age": 73.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 763.1828620083
+      },
+      {
+        "customer_id": "C00026",
+        "usage_score": 0.5323091856,
+        "monthly_charge": 65.0603401334,
+        "age": 20.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 780.7240816009
+      },
+      {
+        "customer_id": "C00027",
+        "usage_score": 0.3654440644,
+        "monthly_charge": 86.3517116776,
+        "age": 75.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 1036.2205401317
+      },
+      {
+        "customer_id": "C00028",
+        "usage_score": 0.4127326116,
+        "monthly_charge": 57.5129673699,
+        "age": 61.0,
+        "region": "South",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 690.1556084382
+      },
+      {
+        "customer_id": "C00029",
+        "usage_score": 0.430821003,
+        "monthly_charge": 41.0466360288,
+        "age": 24.0,
+        "region": "North",
+        "churn": 0,
+        "outcome_copy": 0,
+        "constant_flag": 1,
+        "annual_charge": 492.5596323462
+      }
+    ]
+  },
+  "report": {
+    "profile": {
+      "rows": 612,
+      "columns": 9,
+      "target": "churn",
+      "task": "classification",
+      "column_profiles": [
+        {
+          "name": "customer_id",
+          "dtype": "object",
+          "missing_pct": 0.0,
+          "unique": 600
+        },
+        {
+          "name": "usage_score",
+          "dtype": "float64",
+          "missing_pct": 0.0,
+          "unique": 600
+        },
+        {
+          "name": "monthly_charge",
+          "dtype": "float64",
+          "missing_pct": 0.0,
+          "unique": 600
+        },
+        {
+          "name": "age",
+          "dtype": "float64",
+          "missing_pct": 25.16,
+          "unique": 62
+        },
+        {
+          "name": "region",
+          "dtype": "object",
+          "missing_pct": 0.0,
+          "unique": 4
+        },
+        {
+          "name": "churn",
+          "dtype": "int64",
+          "missing_pct": 0.0,
+          "unique": 2
+        },
+        {
+          "name": "outcome_copy",
+          "dtype": "int64",
+          "missing_pct": 0.0,
+          "unique": 2
+        },
+        {
+          "name": "constant_flag",
+          "dtype": "int64",
+          "missing_pct": 0.0,
+          "unique": 1
+        },
+        {
+          "name": "annual_charge",
+          "dtype": "float64",
+          "missing_pct": 0.0,
+          "unique": 600
+        }
+      ]
+    },
+    "checks": {
+      "quality": "completed",
+      "target": "completed",
+      "outliers": "completed",
+      "redundancy": "completed",
+      "leakage": "completed",
+      "label_quality": "completed",
+      "split_overlap": "skipped: not applicable"
+    },
+    "findings": [
+      {
+        "id": "F001",
+        "check": "quality",
+        "severity": "medium",
+        "title": "Duplicate records",
+        "columns": [],
+        "evidence": "12 rows duplicate earlier rows (2.0%).",
+        "recommendation": "Review duplicates before removing; repeated observations may be legitimate.",
+        "metrics": {
+          "count": 12,
+          "kind": "duplicate"
+        }
+      },
+      {
+        "id": "F002",
+        "check": "quality",
+        "severity": "low",
+        "title": "Identifier-like column",
+        "columns": [
+          "customer_id"
+        ],
+        "evidence": "600 distinct non-null values in 612 rows.",
+        "recommendation": "Exclude from features unless justified; consider grouped splits.",
+        "metrics": {
+          "kind": "identifier"
+        }
+      },
+      {
+        "id": "F003",
+        "check": "quality",
+        "severity": "high",
+        "title": "Missing values",
+        "columns": [
+          "age"
+        ],
+        "evidence": "154/612 values missing (25.2%).",
+        "recommendation": "Investigate missingness; fit any imputer on training data only.",
+        "metrics": {
+          "count": 154,
+          "fraction": 0.25163398692810457,
+          "kind": "missing"
+        }
+      },
+      {
+        "id": "F004",
+        "check": "quality",
+        "severity": "medium",
+        "title": "Constant or empty column",
+        "columns": [
+          "constant_flag"
+        ],
+        "evidence": "1 distinct non-null values.",
+        "recommendation": "Usually remove from model features after confirming meaning.",
+        "metrics": {
+          "unique": 1,
+          "kind": "constant"
+        }
+      },
+      {
+        "id": "F005",
+        "check": "target",
+        "severity": "high",
+        "title": "Class imbalance",
+        "columns": [
+          "churn"
+        ],
+        "evidence": "Smallest class: 84/612 (13.7%); largest/smallest ratio 6.3.",
+        "recommendation": "Use stratified/group-aware evaluation as appropriate and per-class metrics; consider training-only reweighting.",
+        "metrics": {
+          "kind": "imbalance"
+        }
+      },
+      {
+        "id": "F006",
+        "check": "outliers",
+        "severity": "low",
+        "title": "IQR outlier candidates",
+        "columns": [
+          "usage_score"
+        ],
+        "evidence": "4/612 non-null observations outside [-2.634, 2.533].",
+        "recommendation": "Review domain context; do not automatically drop unusual values.",
+        "metrics": {
+          "count": 4,
+          "kind": "outlier"
+        }
+      },
+      {
+        "id": "F007",
+        "check": "outliers",
+        "severity": "low",
+        "title": "IQR outlier candidates",
+        "columns": [
+          "monthly_charge"
+        ],
+        "evidence": "8/612 non-null observations outside [39.47, 100.2].",
+        "recommendation": "Review domain context; do not automatically drop unusual values.",
+        "metrics": {
+          "count": 8,
+          "kind": "outlier"
+        }
+      },
+      {
+        "id": "F008",
+        "check": "outliers",
+        "severity": "low",
+        "title": "Strongly skewed feature",
+        "columns": [
+          "monthly_charge"
+        ],
+        "evidence": "Sample skewness 24.71.",
+        "recommendation": "Consider a suitable transform only if useful for the chosen model.",
+        "metrics": {
+          "kind": "skew"
+        }
+      },
+      {
+        "id": "F009",
+        "check": "outliers",
+        "severity": "low",
+        "title": "IQR outlier candidates",
+        "columns": [
+          "annual_charge"
+        ],
+        "evidence": "8/612 non-null observations outside [473.6, 1202].",
+        "recommendation": "Review domain context; do not automatically drop unusual values.",
+        "metrics": {
+          "count": 8,
+          "kind": "outlier"
+        }
+      },
+      {
+        "id": "F010",
+        "check": "outliers",
+        "severity": "low",
+        "title": "Strongly skewed feature",
+        "columns": [
+          "annual_charge"
+        ],
+        "evidence": "Sample skewness 24.71.",
+        "recommendation": "Consider a suitable transform only if useful for the chosen model.",
+        "metrics": {
+          "kind": "skew"
+        }
+      },
+      {
+        "id": "F011",
+        "check": "redundancy",
+        "severity": "medium",
+        "title": "Strong feature correlation",
+        "columns": [
+          "monthly_charge",
+          "annual_charge"
+        ],
+        "evidence": "Pearson r = 1.000 on pairwise non-null observations.",
+        "recommendation": "Investigate redundancy; model-dependent feature removal may help.",
+        "metrics": {
+          "correlation": 0.9999999999999983,
+          "kind": "correlation"
+        }
+      },
+      {
+        "id": "F012",
+        "check": "leakage",
+        "severity": "high",
+        "title": "Near-exact target copy",
+        "columns": [
+          "outcome_copy",
+          "churn"
+        ],
+        "evidence": "100.0% equality on 612 jointly observed rows.",
+        "recommendation": "Verify prediction-time availability; remove if derived from target.",
+        "metrics": {
+          "agreement": 1.0,
+          "kind": "target_copy"
+        }
+      }
+    ],
+    "details": {
+      "class_distribution": {
+        "0": 528,
+        "1": 84
+      },
+      "correlation_columns_checked": 6,
+      "label_candidates": [],
+      "label_evaluated": 600
+    },
+    "contextual_hypotheses": [],
+    "model_analysis": null,
+    "preprocessing_template": null,
+    "mode": "rules",
+    "trace": [
+      {
+        "stage": "tool",
+        "name": "quality",
+        "status": "completed"
+      },
+      {
+        "stage": "tool",
+        "name": "target",
+        "status": "completed"
+      },
+      {
+        "stage": "tool",
+        "name": "outliers",
+        "status": "completed"
+      },
+      {
+        "stage": "tool",
+        "name": "redundancy",
+        "status": "completed"
+      },
+      {
+        "stage": "tool",
+        "name": "leakage",
+        "status": "completed"
+      },
+      {
+        "stage": "tool",
+        "name": "label_quality",
+        "status": "completed"
+      }
+    ],
+    "warnings": [],
+    "elapsed_seconds": 0.1,
+    "model_seconds": 0
+  },
+  "markdown": "# Dataset audit\nRows: 612 | Columns: 9 | Target: churn | Task: classification\nMode: rules | Time: 0.1 s\n\n## Computed findings\n### F001 — Duplicate records (medium)\nColumns: Dataset\nEvidence: 12 rows duplicate earlier rows (2.0%).\nRecommendation: Review duplicates before removing; repeated observations may be legitimate.\n\n### F002 — Identifier-like column (low)\nColumns: customer_id\nEvidence: 600 distinct non-null values in 612 rows.\nRecommendation: Exclude from features unless justified; consider grouped splits.\n\n### F003 — Missing values (high)\nColumns: age\nEvidence: 154/612 values missing (25.2%).\nRecommendation: Investigate missingness; fit any imputer on training data only.\n\n### F004 — Constant or empty column (medium)\nColumns: constant_flag\nEvidence: 1 distinct non-null values.\nRecommendation: Usually remove from model features after confirming meaning.\n\n### F005 — Class imbalance (high)\nColumns: churn\nEvidence: Smallest class: 84/612 (13.7%); largest/smallest ratio 6.3.\nRecommendation: Use stratified/group-aware evaluation as appropriate and per-class metrics; consider training-only reweighting.\n\n### F006 — IQR outlier candidates (low)\nColumns: usage_score\nEvidence: 4/612 non-null observations outside [-2.634, 2.533].\nRecommendation: Review domain context; do not automatically drop unusual values.\n\n### F007 — IQR outlier candidates (low)\nColumns: monthly_charge\nEvidence: 8/612 non-null observations outside [39.47, 100.2].\nRecommendation: Review domain context; do not automatically drop unusual values.\n\n### F008 — Strongly skewed feature (low)\nColumns: monthly_charge\nEvidence: Sample skewness 24.71.\nRecommendation: Consider a suitable transform only if useful for the chosen model.\n\n### F009 — IQR outlier candidates (low)\nColumns: annual_charge\nEvidence: 8/612 non-null observations outside [473.6, 1202].\nRecommendation: Review domain context; do not automatically drop unusual values.\n\n### F010 — Strongly skewed feature (low)\nColumns: annual_charge\nEvidence: Sample skewness 24.71.\nRecommendation: Consider a suitable transform only if useful for the chosen model.\n\n### F011 — Strong feature correlation (medium)\nColumns: monthly_charge, annual_charge\nEvidence: Pearson r = 1.000 on pairwise non-null observations.\nRecommendation: Investigate redundancy; model-dependent feature removal may help.\n\n### F012 — Near-exact target copy (high)\nColumns: outcome_copy, churn\nEvidence: 100.0% equality on 612 jointly observed rows.\nRecommendation: Verify prediction-time availability; remove if derived from target.\n\n\n## Check coverage\n- quality: completed\n- target: completed\n- outliers: completed\n- redundancy: completed\n- leakage: completed\n- label_quality: completed\n- split_overlap: skipped: not applicable\n\n## Limitations\nStatistical signals are not proof of leakage or incorrect labels. Review domain context; absence of a finding does not certify a dataset.",
+  "csv": "id,check,severity,title,columns,evidence,recommendation,metrics\nF001,quality,medium,Duplicate records,[],12 rows duplicate earlier rows (2.0%).,Review duplicates before removing; repeated observations may be legitimate.,\"{'count': 12, 'kind': 'duplicate'}\"\nF002,quality,low,Identifier-like column,['customer_id'],600 distinct non-null values in 612 rows.,Exclude from features unless justified; consider grouped splits.,{'kind': 'identifier'}\nF003,quality,high,Missing values,['age'],154/612 values missing (25.2%).,Investigate missingness; fit any imputer on training data only.,\"{'count': 154, 'fraction': 0.25163398692810457, 'kind': 'missing'}\"\nF004,quality,medium,Constant or empty column,['constant_flag'],1 distinct non-null values.,Usually remove from model features after confirming meaning.,\"{'unique': 1, 'kind': 'constant'}\"\nF005,target,high,Class imbalance,['churn'],Smallest class: 84/612 (13.7%); largest/smallest ratio 6.3.,Use stratified/group-aware evaluation as appropriate and per-class metrics; consider training-only reweighting.,{'kind': 'imbalance'}\nF006,outliers,low,IQR outlier candidates,['usage_score'],\"4/612 non-null observations outside [-2.634, 2.533].\",Review domain context; do not automatically drop unusual values.,\"{'count': 4, 'kind': 'outlier'}\"\nF007,outliers,low,IQR outlier candidates,['monthly_charge'],\"8/612 non-null observations outside [39.47, 100.2].\",Review domain context; do not automatically drop unusual values.,\"{'count': 8, 'kind': 'outlier'}\"\nF008,outliers,low,Strongly skewed feature,['monthly_charge'],Sample skewness 24.71.,Consider a suitable transform only if useful for the chosen model.,{'kind': 'skew'}\nF009,outliers,low,IQR outlier candidates,['annual_charge'],\"8/612 non-null observations outside [473.6, 1202].\",Review domain context; do not automatically drop unusual values.,\"{'count': 8, 'kind': 'outlier'}\"\nF010,outliers,low,Strongly skewed feature,['annual_charge'],Sample skewness 24.71.,Consider a suitable transform only if useful for the chosen model.,{'kind': 'skew'}\nF011,redundancy,medium,Strong feature correlation,\"['monthly_charge', 'annual_charge']\",Pearson r = 1.000 on pairwise non-null observations.,Investigate redundancy; model-dependent feature removal may help.,\"{'correlation': 0.9999999999999983, 'kind': 'correlation'}\"\nF012,leakage,high,Near-exact target copy,\"['outcome_copy', 'churn']\",100.0% equality on 612 jointly observed rows.,Verify prediction-time availability; remove if derived from target.,\"{'agreement': 1.0, 'kind': 'target_copy'}\"\n"
+}

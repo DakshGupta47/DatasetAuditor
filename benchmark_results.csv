@@ -1,0 +1,13 @@
+mode,seed,scenario,tp,fp,fn,expected,predicted,elapsed_seconds,model_seconds,warnings,valid_ai_run
+rules,0,clean,0,0,0,,,0.13,0.0,,True
+rules,0,quality,3,0,0,constant;duplicate;missing,constant;duplicate;missing,0.05,0.0,,True
+rules,0,leakage,3,0,0,imbalance;overlap;target_copy,imbalance;overlap;target_copy,0.06,0.0,,True
+4b,0,clean,0,0,0,,,53.69,53.63,,True
+4b,0,quality,3,0,0,constant;duplicate;missing,constant;duplicate;missing,58.9,58.81,,True
+4b,0,leakage,2,0,1,imbalance;overlap;target_copy,imbalance;target_copy,61.62,61.59,,True
+9b,0,clean,0,0,0,,,173.21,173.06,,True
+9b,0,quality,3,0,0,constant;duplicate;missing,constant;duplicate;missing,123.58,123.24,,True
+9b,0,leakage,3,0,0,imbalance;overlap;target_copy,imbalance;overlap;target_copy,98.98,98.85,,True
+multi,0,clean,0,0,0,,,76.12,76.02,,True
+multi,0,quality,3,0,0,constant;duplicate;missing,constant;duplicate;missing,90.49,90.37,,True
+multi,0,leakage,3,0,0,imbalance;overlap;target_copy,imbalance;overlap;target_copy,84.2,84.04,,True
